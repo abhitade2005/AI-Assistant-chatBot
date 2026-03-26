@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSBT CampusBot – College of Engineering & Technology, Jalgaon</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════ TOP BAR ═══════════════ -->
+<div class="topbar">
+  <div class="logo-circle">SS</div>
+  <div class="topbar-info">
+    <div class="topbar-title">SSBT CampusBot <span class="ai-badge">AI</span></div>
+    <div class="topbar-sub">College of Engineering & Technology, Bambhori, Jalgaon</div>
+  </div>
+  <div class="status-badge">
+    <div class="status-dot"></div>Online 24/7
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN LAYOUT ═══════════════ -->
+<div class="main">
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+    <div class="sb-section">Ask About</div>
+
+    <button class="sb-btn active" id="sb-chat" onclick="showChat();qTopic(this,'admissions')">
+      <div class="sb-icon" style="background:#EEF3FF">🎓</div>Admissions
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'fees')">
+      <div class="sb-icon" style="background:#FFF7E6">💰</div>Fees & Scholarships
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'library')">
+      <div class="sb-icon" style="background:#E1F5EE">📚</div>Library
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'hostel')">
+      <div class="sb-icon" style="background:#FCEBEB">🏠</div>Hostels
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'placement')">
+      <div class="sb-icon" style="background:#E6F4FF">💼</div>Placements
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'exams')">
+      <div class="sb-icon" style="background:#EEEDFE">📝</div>Exams & Results
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'sports')">
+      <div class="sb-icon" style="background:#E1F5EE">⚽</div>Sports & Gym
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'transport')">
+      <div class="sb-icon" style="background:#FFF7E6">🚌</div>Transport
+    </button>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section">Campus</div>
+
+    <button class="sb-btn" id="sb-nav" onclick="switchToTab('nav')">
+      <div class="sb-icon" style="background:#EEEDFE">🗺️</div>Campus Navigation
+    </button>
+    <button class="sb-btn" id="sb-about" onclick="switchToTab('about')">
+      <div class="sb-icon" style="background:#E1F5EE">🏛️</div>About SSBT
+    </button>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section">Help</div>
+
+    <button class="sb-btn" id="sb-faq" onclick="switchToTab('faq')">
+      <div class="sb-icon" style="background:#FFF7E6">❓</div>FAQ
+    </button>
+    <button class="sb-btn" onclick="showChat();qTopic(this,'contact')">
+      <div class="sb-icon" style="background:#FCEBEB">📞</div>Contact Us
+    </button>
+  </div><!-- /sidebar -->
+
+  <!-- ── MAIN CONTENT AREA ── -->
+  <div class="chat-wrap">
+
+    <!-- Tab Bar -->
+    <div class="tabbar">
+      <div class="tab active" id="tab-chat"  onclick="switchToTab('chat')"><span class="tab-icon">💬</span>Chat</div>
+      <div class="tab"        id="tab-nav"   onclick="switchToTab('nav')"><span class="tab-icon">🗺️</span>Navigation</div>
+      <div class="tab"        id="tab-faq"   onclick="switchToTab('faq')"><span class="tab-icon">❓</span>FAQ</div>
+      <div class="tab"        id="tab-about" onclick="switchToTab('about')"><span class="tab-icon">🏛️</span>About</div>
+    </div>
+
+    <!-- ════ CHAT VIEW ════ -->
+    <div class="view active" id="view-chat" style="flex-direction:column">
+      <div class="messages" id="msg-list"></div>
+      <div class="input-bar">
+        <div class="voice-btn" title="Voice input">🎙️</div>
+        <input
+          class="user-input"
+          id="user-input"
+          placeholder="Ask anything about SSBT College…"
+          onkeydown="if(event.key==='Enter') sendMsg()"
+        >
+        <button class="send-btn" onclick="sendMsg()">
+          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ════ NAVIGATION VIEW ════ -->
+    <div class="view" id="view-nav">
+      <div class="nav-view">
+
+        <!-- Map -->
+        <div class="map-wrap">
+          <div class="map-title">📍 SSBT Campus Layout — Bambhori, Jalgaon</div>
+          <div class="map-canvas" id="map-canvas">
+
+            <!-- Replace src with your actual map image path -->
+            <img
+              class="map-img"
+              src="collegeMap.jpeg"
+              alt="SSBT Campus Map"
+              onerror="this.style.display='none'; document.getElementById('map-fallback').style.display='flex'"
+            >
+            <div id="map-fallback" style="display:none; width:100%; height:100%; background:#EEF3FF;
+              align-items:center; justify-content:center; font-size:13px; color:var(--muted)">
+              Campus map not found — place <b>collegeMap.jpeg</b> in the same folder.
+            </div>
+
+            <!-- SVG route overlay -->
+            <svg class="route-svg" id="route-svg"></svg>
+
+            <!-- ── MAP PINS ── -->
+            <div class="pin" id="pin-entrance"    style="left:4%;  top:28%" onclick="pinClick('entrance')">
+              <div class="pin-dot" style="background:#E24B4A">🚪</div><div class="pin-label">Entrance Gate</div>
+            </div>
+            <div class="pin" id="pin-cafeteria"   style="left:10%; top:8%"  onclick="pinClick('cafeteria')">
+              <div class="pin-dot" style="background:#BA7517">☕</div><div class="pin-label">Cafeteria</div>
+            </div>
+            <div class="pin" id="pin-parking"     style="left:28%; top:30%" onclick="pinClick('parking')">
+              <div class="pin-dot" style="background:#888780">🅿️</div><div class="pin-label">Car Parking</div>
+            </div>
+            <div class="pin" id="pin-civil"       style="left:38%; top:48%" onclick="pinClick('civil')">
+              <div class="pin-dot" style="background:#1D6FE8">🏗️</div><div class="pin-label">Civil/Computer/E&TC</div>
+            </div>
+            <div class="pin" id="pin-appsci"      style="left:51%; top:50%" onclick="pinClick('appsci')">
+              <div class="pin-dot" style="background:#534AB7">🔬</div><div class="pin-label">Chemical/Bio-Tech</div>
+            </div>
+            <div class="pin" id="pin-mech"        style="left:64%; top:46%" onclick="pinClick('mech')">
+              <div class="pin-dot" style="background:#1D6FE8">⚙️</div><div class="pin-label">Mechanical Dept</div>
+            </div>
+            <div class="pin" id="pin-admin"       style="left:60%; top:57%" onclick="pinClick('admin')">
+              <div class="pin-dot" style="background:#1D9E75">🏢</div><div class="pin-label">Admin & MBA</div>
+            </div>
+            <div class="pin" id="pin-pharmacy"    style="left:72%; top:50%" onclick="pinClick('pharmacy')">
+              <div class="pin-dot" style="background:#D85A30">💊</div><div class="pin-label">Pharmacy</div>
+            </div>
+            <div class="pin" id="pin-electrical"  style="left:62%; top:68%" onclick="pinClick('electrical')">
+              <div class="pin-dot" style="background:#1D6FE8">⚡</div><div class="pin-label">Electrical/MCA</div>
+            </div>
+            <div class="pin" id="pin-girlshostel" style="left:22%; top:76%" onclick="pinClick('girlshostel')">
+              <div class="pin-dot" style="background:#D4537E">🏠</div><div class="pin-label">Girls Hostel</div>
+            </div>
+            <div class="pin" id="pin-boyshostel"  style="left:82%; top:65%" onclick="pinClick('boyshostel')">
+              <div class="pin-dot" style="background:#534AB7">🏠</div><div class="pin-label">Boys Hostel 1&2</div>
+            </div>
+            <div class="pin" id="pin-canteen"     style="left:80%; top:75%" onclick="pinClick('canteen')">
+              <div class="pin-dot" style="background:#BA7517">🍽️</div><div class="pin-label">Canteen</div>
+            </div>
+            <div class="pin" id="pin-ground"      style="left:44%; top:78%" onclick="pinClick('ground')">
+              <div class="pin-dot" style="background:#1D9E75">⚽</div><div class="pin-label">Football Ground</div>
+            </div>
+            <div class="pin" id="pin-basketball"  style="left:52%; top:61%" onclick="pinClick('basketball')">
+              <div class="pin-dot" style="background:#BA7517">🏀</div><div class="pin-label">Basketball</div>
+            </div>
+
+          </div><!-- /map-canvas -->
+        </div><!-- /map-wrap -->
+
+        <!-- Direction Controls -->
+        <div class="nav-controls">
+          <div class="ctrl-label">Get Directions</div>
+          <div class="ctrl-row">
+            <select class="nav-select" id="nav-from">
+              <option value="">From…</option>
+              <option value="entrance">Entrance Gate</option>
+              <option value="cafeteria">Cafeteria</option>
+              <option value="parking">Car Parking</option>
+              <option value="civil">Civil / Computer / E&TC Block</option>
+              <option value="appsci">Chemical / Bio-Tech Dept</option>
+              <option value="mech">Mechanical Department</option>
+              <option value="admin">Admin Block & MBA Dept</option>
+              <option value="pharmacy">Institute of Pharmacy</option>
+              <option value="electrical">Electrical & MCA Dept</option>
+              <option value="girlshostel">Girls Hostel</option>
+              <option value="boyshostel">Boys Hostel (1 & 2)</option>
+              <option value="canteen">Canteen & Dining Hall</option>
+              <option value="ground">Football Ground</option>
+              <option value="basketball">Basketball Court</option>
+            </select>
+            <select class="nav-select" id="nav-to">
+              <option value="">To…</option>
+              <option value="entrance">Entrance Gate</option>
+              <option value="cafeteria">Cafeteria</option>
+              <option value="parking">Car Parking</option>
+              <option value="civil">Civil / Computer / E&TC Block</option>
+              <option value="appsci">Chemical / Bio-Tech Dept</option>
+              <option value="mech">Mechanical Department</option>
+              <option value="admin">Admin Block & MBA Dept</option>
+              <option value="pharmacy">Institute of Pharmacy</option>
+              <option value="electrical">Electrical & MCA Dept</option>
+              <option value="girlshostel">Girls Hostel</option>
+              <option value="boyshostel">Boys Hostel (1 & 2)</option>
+              <option value="canteen">Canteen & Dining Hall</option>
+              <option value="ground">Football Ground</option>
+              <option value="basketball">Basketball Court</option>
+            </select>
+            <button class="nav-btn" onclick="showRoute()">Go →</button>
+          </div>
+          <div class="route-result" id="route-result"></div>
+        </div>
+
+        <!-- Location Detail Panel (shown when a pin or card is clicked) -->
+        <div id="loc-detail-panel" style="display:none;background:#fff;border:1px solid var(--border);
+          border-radius:12px;padding:14px;position:relative"></div>
+
+        <div class="section-title">📍 Click a pin on the map or browse locations</div>
+        <div class="locations-grid" id="loc-grid"></div>
+
+      </div><!-- /nav-view -->
+    </div><!-- /view-nav -->
+
+    <!-- ════ FAQ VIEW ════ -->
+    <div class="view" id="view-faq">
+      <div class="faq-view" id="faq-list"></div>
+    </div>
+
+    <!-- ════ ABOUT VIEW ════ -->
+    <div class="view" id="view-about">
+      <div class="about-view">
+
+        <div class="about-hero">
+          <div style="font-size:11px;opacity:.7;margin-bottom:4px">Shrama Sadhana Bombay Trust's</div>
+          <h2>College of Engineering & Technology</h2>
+          <p>Bambhori, Jalgaon, Maharashtra · Est. 1983</p>
+          <div class="badge">NAAC 'A' Grade Accredited · AICTE Approved · SPPU Affiliated</div>
+        </div>
+
+        <div class="section-title">Key Highlights</div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num">40+</div><div class="stat-label">Years of Excellence</div></div>
+          <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">Departments</div></div>
+          <div class="stat-card"><div class="stat-num">NAAC A</div><div class="stat-label">Accreditation</div></div>
+          <div class="stat-card"><div class="stat-num">BE</div><div class="stat-label">UG Program</div></div>
+          <div class="stat-card"><div class="stat-num">MBA/MCA</div><div class="stat-label">PG Programs</div></div>
+          <div class="stat-card"><div class="stat-num">Ph.D</div><div class="stat-label">Research</div></div>
+        </div>
+
+        <div class="section-title">Departments</div>
+        <div class="dept-grid">
+          <div class="dept-card"><div class="dept-icon" style="background:#EEF3FF">💻</div><div><div class="dept-name">Computer Engg.</div><div class="dept-type">BE / MCA</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#E8EFFE">🏗️</div><div><div class="dept-name">Civil Engg.</div><div class="dept-type">BE</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#FFF7E6">⚡</div><div><div class="dept-name">Electrical Engg.</div><div class="dept-type">BE</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#EEEDFE">📡</div><div><div class="dept-name">E & TC Engg.</div><div class="dept-type">BE</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#E1F5EE">⚙️</div><div><div class="dept-name">Mechanical Engg.</div><div class="dept-type">BE</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#FCEBEB">🔬</div><div><div class="dept-name">Chemical Engg.</div><div class="dept-type">BE</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#FFF0F0">💊</div><div><div class="dept-name">Pharmacy</div><div class="dept-type">B.Pharm</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#E6F4FF">📊</div><div><div class="dept-name">MBA</div><div class="dept-type">Post Graduate</div></div></div>
+        </div>
+
+        <div class="section-title">Contact Information</div>
+        <div class="contact-card">
+          <div class="contact-row"><span class="contact-icon">📞</span><span class="contact-label">Phone</span><span class="contact-val">0257-225 8393 / 94 / 95</span></div>
+          <div class="contact-row"><span class="contact-icon">📬</span><span class="contact-label">Address</span><span>PO Box 94, Bambhori, Jalgaon (MS)</span></div>
+          <div class="contact-row"><span class="contact-icon">🌐</span><span class="contact-label">Website</span><a href="https://www.sscoetjalgaon.ac.in" target="_blank" style="color:var(--blue)">sscoetjalgaon.ac.in</a></div>
+          <div class="contact-row"><span class="contact-icon">📋</span><span class="contact-label">Accred.</span><span>NAAC 'A' Grade · AICTE Approved</span></div>
+        </div>
+
+        <div class="section-title">Facilities</div>
+        <div class="dept-grid">
+          <div class="dept-card"><div class="dept-icon" style="background:#E1F5EE">📚</div><div><div class="dept-name">Central Library</div><div class="dept-type">Books + E-resources</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#EEF3FF">💻</div><div><div class="dept-name">Computer Center</div><div class="dept-type">Wi-Fi Campus</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#FCEBEB">🏋️</div><div><div class="dept-name">Gymnasium</div><div class="dept-type">Yoga Center</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#E8EFFE">⚽</div><div><div class="dept-name">Sports Complex</div><div class="dept-type">Football, Basketball…</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#EEEDFE">🏠</div><div><div class="dept-name">Boys & Girls Hostel</div><div class="dept-type">On-campus stay</div></div></div>
+          <div class="dept-card"><div class="dept-icon" style="background:#FFF7E6">🚌</div><div><div class="dept-name">Transport</div><div class="dept-type">Multi-route buses</div></div></div>
+        </div>
+
+      </div><!-- /about-view -->
+    </div><!-- /view-about -->
+
+  </div><!-- /chat-wrap -->
+</div><!-- /main -->
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+</html>
